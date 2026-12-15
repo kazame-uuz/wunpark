@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.hallmark/
+.agents/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+docs/**/*.jpg
+docs/**/*.png
+docs/review/
