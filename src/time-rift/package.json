@@ -1,0 +1,12 @@
+{
+  "name": "wunpark-time-rift",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "lettra": "0.3.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0"
+  }
+}

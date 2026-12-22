@@ -105,11 +105,11 @@ function paint(c:Pen,n:number,w:number,h:number){
  c.putImageData(pixels,0,0)
 }
 export function brushIntro(dialog:HTMLDialogElement){
- const brushDuration=540, stagger=400
- const start=performance.now()
+ const brushDuration=500, stagger=400
  const brushes=Array.from(dialog.querySelectorAll('canvas'),(canvas,n)=>{
-  const w=canvas.width=Math.min(820,Math.floor(canvas.clientWidth*devicePixelRatio))
-  const h=canvas.height=Math.min(1440,Math.floor(canvas.clientHeight*w/canvas.clientWidth))
+  const scale=Math.min(devicePixelRatio,820/canvas.clientWidth,1440/canvas.clientHeight)
+  const w=canvas.width=Math.round(canvas.clientWidth*scale)
+  const h=canvas.height=Math.round(canvas.clientHeight*scale)
   const layer=document.createElement('canvas')
   layer.width=w;layer.height=h
   paint(layer.getContext('2d')!,n,w,h)
@@ -131,6 +131,10 @@ export function brushIntro(dialog:HTMLDialogElement){
   }
  })
  const duration=(brushes.length-1)*stagger+brushDuration
+ // Start the brush and logo clocks together, once all three canvases are ready.
+ dialog.style.setProperty('--duration', (duration + 800) + 'ms')
+ dialog.classList.add('painting')
+ const start=performance.now()
  function frame(now:number){
   if(!dialog.open)return
   brushes.forEach(brush=>brush(now-start))

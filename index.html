@@ -1,48 +1,84 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Find indoor sports, VR racing, climbing and group activities across four zones at WONPARK in Shanghai’s Sun Palace.">
-<title>Indoor sports & adventure | WONPARK Shanghai</title>
-<link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script></head>
+<meta name="description" content="Find indoor sports, VR racing, climbing and group activities across four zones at WUNPARK in Shanghai’s Sun Palace.">
+<title>Indoor sports & adventure | WUNPARK Shanghai</title>
+<link rel="icon" type="image/svg+xml" href="/wunpark.svg">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/tour.css">
+<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/src/tour.ts"></script>
+</head>
 <body class="index">
-<dialog id="start" aria-label="Welcome to WONPARK indoor adventure park">
+<dialog id="start" aria-label="Welcome to WUNPARK indoor adventure park">
   <div class="reel" aria-hidden="true">
     <canvas></canvas><canvas></canvas><canvas></canvas>
   </div>
   <div class="mark" aria-hidden="true">
     <div class="wordmark">
-    <svg viewBox="0 0 60 34"><path fill="currentColor" d="M0 3h11l3 17L25 3h10l3 17L48 3h12L40 33H29l-3-16-10 16H5Z"/></svg>
-    <span>WONPARK</span>
+      <svg viewBox="0 0 60 34"><path fill="currentColor" d="M0 3h11l3 17L25 3h10l3 17L48 3h12L40 33H29l-3-16-10 16H5Z"/></svg>
+      <span>WUNPARK</span>
     </div>
     <strong>Indoor Adventure Park</strong>
   </div>
-  <button type="button">Skip intro <i></i></button>
+  <button class="tour-skip" type="button">Skip intro <i></i></button>
 </dialog>
 <script>
 {
- const intro = document.getElementById('start')
- const reduced = matchMedia('(prefers-reduced-motion: reduce)')
- let play = false
- try {
-   play = new URLSearchParams(location.search).has('intro') || !sessionStorage.getItem('wonpark-brush-intro')
-   if(play) sessionStorage.setItem('wonpark-brush-intro','seen')
- } catch { play = true }
- if(play && !reduced.matches && !location.hash && intro.showModal){
-   const finish = () => { if(intro.open) intro.close() }
-   intro.showModal()
-   intro.querySelector('button').onclick = finish
-   intro.onanimationend = e => { if(e.animationName==='finishLine') finish() }
-   reduced.addEventListener('change',finish,{once:true})
-   window.addEventListener('pagehide',finish,{once:true})
-   setTimeout(finish,2150)
- }
+  const intro = document.getElementById('start')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const key = 'wunpark-brush-intro'
+  let play = true
+  try {
+    play = new URLSearchParams(location.search).has('intro') || !sessionStorage.getItem(key)
+  } catch {}
+  if (play && !reduced.matches && !location.hash && intro.showModal) {
+    const finish = () => intro.close()
+    intro.showModal()
+    try { sessionStorage.setItem(key, 'seen') } catch {}
+    intro.querySelector('button').onclick = finish
+    intro.onanimationend = event => {
+      if (event.animationName === 'finishLine') finish()
+    }
+    reduced.addEventListener('change', finish, {once:true})
+    window.addEventListener('pagehide', finish, {once:true})
+    const timeout = setTimeout(finish, 5000)
+    intro.addEventListener('close', () => {
+      clearTimeout(timeout)
+      reduced.removeEventListener('change', finish)
+      window.removeEventListener('pagehide', finish)
+    }, {once:true})
+  }
 }
 </script>
-<main><section class="hero"><div class="stage"><img src="/images/0.webp" fetchpriority="high" alt="Illuminated slides at WONPARK"></div>
-<div class="copy"><div class="location">Sun Palace, Shanghai</div><h1><span>Get in</span><br><span>the game<em>.</em></span></h1>
-<p>Race, climb and fly through three levels of indoor adventure.</p>
-<div class="actions"><a class="cta" href="/worlds.html">Find your game<i></i></a><button data-photo="0" class="view"><b>⊞</b> View gallery</button></div></div>
-<div class="controls" role="group" aria-label="Park slideshow"><button aria-label="Previous photo" id="previous"><i></i></button><button aria-label="Next photo" id="next"><i></i></button><span class="frame-title">Slide matrix</span><span id="position">01</span><div class="track"><b></b></div>04<button id="motion" aria-label="Pause slideshow">Ⅱ</button></div></section><div class="ribbon" aria-hidden="true"><div><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span></div></div>
-<section class="section"><h2>Pick your pace<em>.</em></h2><section class="cards"><article><button class="picture" data-photo="7" aria-label="Enlarge Go airborne"><img src="/images/7.webp" alt="Go airborne"><b>＋</b></button><h3>Go airborne</h3><p>Climb, ride the slides or try the 150-metre zip line.</p><a class="more" href="/worlds.html#zone-2">Interstellar Adventure <i></i></a></article><article><button class="picture" data-photo="8" aria-label="Enlarge Chase a lap time"><img src="/images/8.webp" alt="Chase a lap time"><b>＋</b></button><h3>Chase a lap time</h3><p>Try a racing simulator or VR motorcycle.</p><a class="more" href="/worlds.html#zone-1">Time Rift <i></i></a></article><article><button class="picture" data-photo="2" aria-label="Enlarge Play together"><img src="/images/2.webp" alt="Play together"><b>＋</b></button><h3>Play together</h3><p>Meet for bowling, karaoke or birthdays.</p><a class="more" href="/event.html">Plan an event <i></i></a></article></section></section><section class="stats"><div><strong data-count="4">4</strong>Themed zones</div><div><strong data-count="3">3</strong>Levels of play</div><div><strong data-count="150">150</strong>Metres of zip line</div><div><strong data-count="10">10</strong>Metres up the tower</div></section>
+<main id="main">
+<section id="tour" class="hero" aria-label="WUNPARK Shanghai zones" aria-roledescription="carousel" data-zone="0">
+  <div class="tour-stop">
+    <div class="tour-copy">
+      <div class="tour-location">Sun Palace, Shanghai</div>
+      <div class="tour-description" aria-live="off" aria-atomic="true">
+        <h1><span>Time</span> <span>Rift</span></h1>
+        <p>Pick a VR bike or slip into a racing simulator beneath the spinning gears.</p>
+      </div>
+      <div class="tour-actions">
+        <a class="cta" href="/worlds.html#zone-1">Explore zone <i></i></a>
+        <button type="button" data-photo="17" class="view"><b aria-hidden="true">⊞</b> View gallery</button>
+      </div>
+    </div>
+    <div class="tour-art" aria-hidden="true">
+      <img src="/tour/zone-1.webp" alt="" fetchpriority="high">
+    </div>
+  </div>
+  <div class="tour-controls" role="group" aria-label="Zone controls">
+    <button class="tour-autoplay" type="button" aria-label="Pause tour" title="Pause tour">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+    </button>
+    <div class="tour-track" role="group" aria-label="Choose zone"></div>
+    <span class="tour-count" aria-hidden="true">01 / 04</span>
+    <button type="button" class="tour-back" aria-label="Previous zone"><i></i></button>
+    <button type="button" class="tour-next"><span>Next zone</span> <i></i></button>
+  </div>
+  <div class="tour-wipe" aria-hidden="true"></div>
+</section>
+<div class="ribbon" aria-hidden="true"><div><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span></div></div>
+<section class="section"><h2>Pick your pace<em>.</em></h2><section class="cards"><article><button class="picture" data-photo="7" aria-label="Enlarge Slide matrix"><img src="/images/7.webp" alt="Slide matrix"><b>＋</b></button><h3>Go airborne</h3><p>Climb, ride the slides or try the 150-metre zip line.</p><a class="more" href="/worlds.html#zone-2">Interstellar Adventure <i></i></a></article><article><button class="picture" data-photo="15" aria-label="Enlarge Formula racing area"><img src="/images/formula-racing.webp" alt="Formula racing area"><b>＋</b></button><h3>Chase a lap time</h3><p>Try a racing simulator or VR motorcycle.</p><a class="more" href="/worlds.html#zone-1">Time Rift <i></i></a></article><article><button class="picture" data-photo="23" aria-label="Enlarge Noah’s Ark entrance and social area"><img src="/images/noahs-ark-design.webp" alt="Noah’s Ark entrance and social area"><b>＋</b></button><h3>Play together</h3><p>Meet for bowling, karaoke or birthdays.</p><a class="more" href="/event.html">Plan an event <i></i></a></article></section></section><section class="stats"><div><strong data-count="4">4</strong>Themed zones</div><div><strong data-count="3">3</strong>Levels of play</div><div><strong data-count="150">150</strong>Metres of zip line</div><div><strong data-count="10">10</strong>Metres up the tower</div></section>
 <section class="pair"><button class="picture" data-photo="5" aria-label="Enlarge Hyper-Train Platform"><img src="/images/5.webp" alt="Hyper-Train Platform"><b>＋</b></button><div><h2>All aboard<em>.</em></h2><p>Find the Hyper-Train Platform on Level 3 of Sun Palace. Follow the route to racing, climbing, puzzles and parties.</p><a class="cta" href="/worlds.html">Explore the zones<i></i></a> <a class="more" href="/contact.html">Directions<i></i></a></div></section></main></body></html>
-
-

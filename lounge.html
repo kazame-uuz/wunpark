@@ -1,9 +1,93 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Explore Noah’s Ark at WONPARK Shanghai for bowling, karaoke, themed party rooms and a break between games.">
-<title>Entertainment | WONPARK Shanghai</title>
-<link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script></head>
-<body class="lounge"><main><section class="intro"><div><h1>After the<br>action<em>.</em></h1><p>Noah’s Ark is the last stop on the Hyper-Train. Meet up here when everyone is ready for a change of pace.</p><a class="cta" href="/event.html">Event ideas<i></i></a></div><button class="picture" data-photo="2" aria-label="Enlarge Showtime lounge seating"><img src="/images/2.webp" alt="Showtime lounge seating"><b>＋</b></button></section>
-<section class="notes"><article><small>01</small><h3>Bowling</h3><p>Start a friendly competition on the lanes. Switch teams between games.</p></article><article><small>02</small><h3>Karaoke</h3><p>Pass the microphone around for a KTV session with friends.</p></article><article><small>03</small><h3>Party rooms</h3><p>Gather in a themed room for a celebration. Ask the venue about availability before making plans.</p></article></section>
-<section class="pair"><button class="picture" data-photo="10" aria-label="Enlarge Refreshment counter"><img src="/images/10.webp" alt="Refreshment counter"><b>＋</b></button><div><h2>Take a break.</h2><p>Stop by the counter for refreshments between activities.</p><a class="cta" href="/visit.html">Visitor guide<i></i></a></div></section></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a9d9fa">
+  <meta name="description" content="Ride through Time Rift and discover VR motorcycles, racing and more at WUNPARK Shanghai. Plan a stop at Noah’s Ark for bowling, karaoke and celebrations.">
+  <link rel="icon" type="image/svg+xml" href="/wunpark.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <title>Entertainment &amp; Time Rift | WUNPARK Shanghai</title>
+</head>
+<body class="entertainment">
+  <div class="screen" data-world="skyway" aria-hidden="true">
+    <div id="scene"></div>
 
+    <div class="shade"></div>
+  </div>
+  <div id="portal-light" aria-hidden="true"></div>
+  <main class="journey">
+    <section id="overview" class="chapter">
+      <div class="rift-intro">
+        <div class="kicker"><i></i> WUNPARK / THE ARCADE DISTRICT</div>
+        <h1>TIME<br>RIFT<span>.</span></h1>
+        <p>One ride through four worlds.<br>First stop, the sky.</p>
+        <a class="start" href="#motorcycles">Enter the rift <span aria-hidden="true">↓</span></a>
+        <a class="rift-guide" href="#summary">Skip to the zone guide ↗</a>
+      </div>
+    </section>
+    <section id="motorcycles" class="chapter ride">
+      <div class="caption"><div class="kicker">01 / SKYWAY</div><h2>VR MOTORCYCLES</h2><p>Climb above the clouds and follow the track into the rift.</p></div>
+    </section>
+    <section id="racing" class="chapter ride">
+      <div class="caption"><div class="kicker">02 / OVERDRIVE</div><h2>RACING SIMULATORS</h2><p>Drop into the cockpit and race through the city to the checkered finish.</p></div>
+    </section>
+    <section id="hub" class="chapter ride">
+      <div class="caption"><div class="kicker">03 / THE CLOCKWORK</div><h2>SPACE-TIME HUB</h2><p>Watch the gears turn, then take a break in the lounge below.</p></div>
+    </section>
+    <section id="shooting" class="chapter ride">
+      <div class="caption"><div class="kicker">04 / NEON ALLEY</div><h2>FUTURISTIC SHOOTING RANGE</h2><p>Look down the long gallery and send a light shot through the center cardboard target.</p></div>
+      <div class="fallback-exit"><button type="button" class="start" id="fallback-summary">View the zone guide <span aria-hidden="true">↗</span></button></div>
+    </section>
+    <section class="chapter summary" id="summary" hidden aria-labelledby="summary-title">
+      <div class="summary-inner">
+        <div class="kicker"><i></i> ENTERTAINMENT AT WUNPARK SHANGHAI</div>
+        <h2 id="summary-title" tabindex="-1">TIME RIFT<span>.</span></h2>
+        <p class="summary-lead">Start with a race, compare your scores and meet back at the Space-Time Hub. The digital ride above is inspired by four experiences in WUNPARK’s arcade district.</p>
+        <div class="summary-grid">
+          <article><span>01 / SKYWAY</span><h3>VR motorcycles</h3><p>Take the handlebars of a VR motorcycle and ride a virtual course. With bikes side by side, friends can share the experience and compare their runs.</p><a class="rift-guide" href="#motorcycles">Replay Skyway ↗</a></article>
+          <article><span>02 / OVERDRIVE</span><h3>Racing simulators</h3><p>Settle into a low racing cockpit, navigate the bends on screen and see who can improve on their last lap.</p><a class="rift-guide" href="#racing">Replay Overdrive ↗</a></article>
+          <article><span>03 / CLOCKWORK</span><h3>Space-Time Hub</h3><p>Look up at the gears, pipes and shifting lights that give Time Rift its character. Use the hub as a meeting point between activities.</p><a class="rift-guide" href="#hub">Replay Clockwork ↗</a></article>
+          <article><span>04 / NEON ALLEY</span><h3>Futuristic shooting range</h3><p>Take on the target challenge in Time Rift. In the online ride, the light shot through the target opens this guide.</p><a class="rift-guide" href="#shooting">Replay Neon Alley ↗</a></article>
+        </div>
+        <div class="summary-actions">
+          <a class="start" href="/worlds.html#zone-1">Explore Time Rift <span aria-hidden="true">↗</span></a>
+          <a class="rift-guide" href="#overview">Ride again ↻</a>
+        </div>
+        <section class="after-ride" aria-labelledby="after-title">
+          <div class="after-copy">
+            <div class="kicker">AFTER THE RIDE / NOAH’S ARK</div>
+            <h3 id="after-title">Make a night of it.</h3>
+            <p>Keep the group together at Noah’s Ark. Play a few frames of bowling, take turns at karaoke or ask about a themed party room for a celebration. The lounge and refreshment counter make it easy to take a break between games.</p>
+            <div class="summary-actions"><a class="start" href="/event.html">Plan an event <span aria-hidden="true">↗</span></a><a class="rift-guide" href="/worlds.html#zone-4">Explore Noah’s Ark ↗</a></div>
+          </div>
+          <button type="button" class="picture after-photo" data-photo="16" aria-label="Enlarge the private karaoke and party room"><img src="/images/private-party-room.webp" alt="A private karaoke and party room at WUNPARK" loading="lazy"><b aria-hidden="true">＋</b></button>
+        </section>
+        <section class="ride-visit" aria-labelledby="ride-visit-title">
+          <div><div class="kicker">FIND WUNPARK</div><h3 id="ride-visit-title">Level 3, Sun Palace</h3><p>181 Ruihong Road, Hongkou District, Shanghai<br>Linping Road Station, Exit 1</p></div>
+          <div class="summary-actions"><a class="start" href="/visit.html#directions">Get directions <span aria-hidden="true">↗</span></a><a class="rift-guide" href="/pricing.html">See pricing ↗</a><a class="rift-guide" href="/contact.html">Contact ↗</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="launch-field" id="launch-field" hidden aria-hidden="true"><span class="fixed-reticle"></span></div>
+  <div class="launch-controls" id="launch-controls" hidden>
+    <span id="launch-instructions">Click to launch the light shot</span>
+    <button type="button" class="start" id="fire" aria-describedby="launch-instructions">Launch <span aria-hidden="true">✦</span></button>
+    <button type="button" class="guide-link" id="skip-range">Zone guide ↗</button>
+  </div>
+  <div class="hud" aria-label="Ride controls">
+    <div class="scroll-hint"><span aria-hidden="true">↓</span><span id="scroll-message">Scroll to ride</span></div>
+    <nav aria-label="Attractions" class="route">
+      <a href="#motorcycles"><span>01</span><b>Skyway</b><span class="sr-only"> — VR Motorcycles</span></a>
+      <a href="#racing"><span>02</span><b>Overdrive</b><span class="sr-only"> — Racing Simulators</span></a>
+      <a href="#hub"><span>03</span><b>Clockwork</b><span class="sr-only"> — Space-Time Hub</span></a>
+      <a href="#shooting"><span>04</span><b>Neon Alley</b><span class="sr-only"> — Futuristic Shooting Range</span></a>
+    </nav>
+    <div class="rift-progress"><span class="sr-only">Journey progress</span><span id="percent" aria-hidden="true">00%</span><div aria-hidden="true"><i></i></div></div>
+  </div>
+  <div class="scene-warning" hidden>3D is unavailable. Scroll to read about each attraction.</div>
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/time-rift/main.ts"></script>
+</body>
+</html>

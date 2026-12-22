@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-chapter="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive journey through a coastal garden, a tidal pool and a signal tower.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23202d29'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f8c58b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f8c58b'/%3E%3C/svg%3E">
+  <title>Tidal Letters — A coastal field study</title>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div id="world" aria-hidden="true"></div>
+  <header class="mast">
+    <a class="wordmark" href="#garden"><span aria-hidden="true">◉</span> Tidal Letters</a>
+    <nav aria-label="Chapters"><a href="#garden" aria-current="location">Garden</a><a href="#pool">Pool</a><a href="#tower">Tower</a></nav>
+  </header>
+  <main>
+    <section id="garden" class="chapter">
+      <div class="copy">
+        <p class="eyebrow">A COASTAL FIELD STUDY</p>
+        <h1>Where the<br>wind writes.</h1>
+        <p class="intro">Follow a trail of words from the grass above the tide to the lights on the headland.</p>
+      </div>
+    </section>
+    <section id="pool" class="chapter">
+      <div class="copy">
+        <p class="eyebrow">THE TIDAL POOL</p>
+        <h2>Still water<br>holds a word.</h2>
+        <p class="intro">Touch the surface to send a ripple across the pool.</p>
+        <label class="editor">Word in the pool <input id="ink" type="text" value="DRIFT" maxlength="16" autocomplete="off" spellcheck="false"></label>
+        <button id="pulse" type="button">Send a ripple <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+    <section id="tower" class="chapter">
+      <div class="copy">
+        <p class="eyebrow">THE SIGNAL TOWER</p>
+        <h2>Leave a light<br>for the coast.</h2>
+        <p class="intro">At the edge of the garden, a beacon keeps turning after the words have drifted away.</p>
+        <a href="#garden" class="replay">Back to the garden <span aria-hidden="true">↖</span></a>
+      </div>
+    </section>
+  </main>
+  <a class="advance" href="#pool"><span>Scroll to explore</span><span aria-hidden="true">↓</span></a>
+  <div class="progress" aria-hidden="true"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

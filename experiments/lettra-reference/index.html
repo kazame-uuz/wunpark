@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sharp, kerned text in Three.js scenes, with custom materials and animated effects.">
+<link rel="icon" href="/lettra-reference/loader/flower-stamp.png">
+<title>Lettra — Expressive text for Three.js by JOYCO</title>
+</head>
+<body data-scene="0">
+<a class="skip" href="#main">Skip to content</a>
+<div id="backdrops" aria-hidden="true">
+  <div class="frame canopy"><video muted loop playsinline preload="none" poster="/lettra-reference/loops/posters/canopy.webp" src="/lettra-reference/loops/canopy.mp4"></video></div>
+  <div class="frame leaves"><video muted loop playsinline preload="none" poster="/lettra-reference/loops/posters/leaves.webp" src="/lettra-reference/loops/leaves.mp4"></video></div>
+  <div class="frame pond"><video muted loop playsinline preload="none" poster="/lettra-reference/loops/posters/pond.webp" src="/lettra-reference/loops/pond.mp4"></video></div>
+  <div class="frame shore"></div>
+  <div id="landscape"></div>
+  <canvas id="ripples"></canvas>
+  <div class="frame finale"><div id="televisions"></div></div>
+</div>
+<header class="toolbar">
+  <button id="menu-toggle" class="pill wordmark" type="button" aria-expanded="false" aria-controls="menu">Lettra</button>
+  <a class="pill" href="https://lettra.dev/docs">Docs</a>
+  <a class="pill" href="https://github.com/joyco-studio/lettra">GitHub</a>
+</header>
+<nav id="menu" aria-label="Lettra" hidden>
+  <a href="#main">Canopy</a><a href="#perspective">Leaves</a><a href="#interaction">Pond</a>
+  <a href="#rich-text">Sheet</a><a href="#walk-through">Televisions</a>
+</nav>
+<nav class="markers" aria-label="Scenes">
+  <a href="#main" aria-label="Canopy"></a><a href="#perspective" aria-label="Leaves"></a>
+  <a href="#interaction" aria-label="Pond"></a><a href="#rich-text" aria-label="Sheet"></a>
+  <a href="#walk-through" aria-label="Televisions"></a>
+</nav>
+<main id="main">
+  <section class="section hero" data-stop>
+    <div class="headline">
+      <h1>Typography,<br>unbound.</h1>
+      <p>Give your agent a font and an idea.<br>Let it build expressive typography<br>for your 3D world with Lettra</p>
+    </div>
+    <a class="scroll pill" href="#perspective">Scroll Down <span aria-hidden="true">⌄</span></a>
+  </section>
+  <section class="section perspective" id="perspective" data-stop>
+    <div class="headline leaf-title"><h2>From every<br>angle</h2></div>
+    <button class="read pill" type="button" data-panel="perspective">Read More</button>
+  </section>
+  <section class="section interaction" id="interaction" data-stop>
+    <div class="headline"><h2>Make it<br>respond.</h2></div>
+    <button class="read pill" type="button" data-panel="interaction">Read More</button>
+  </section>
+  <section class="section sheet" id="rich-text" data-stop>
+    <div class="sheet-intro"><h2>Lost page</h2><button class="read pill" type="button" data-panel="sheet">Read More</button></div>
+    <div class="paper-stage">
+      <article class="paper" id="paper">
+        <h3>Notes from the pond</h3>
+        <div id="paper-text" aria-label="Notes from the pond">
+          <p><i>27 October — clear and cold, a light wind from the west.</i></p>
+          <p>The canopy over the north bank has begun to thin. The maples went first, their leaves turning like small flames on the water. I can see sky through branches that were once entirely green.</p>
+          <p>The pond is low and very still. A skin of fallen leaves drifts toward the outflow, the oaks riding highest, cupped like small boats.</p>
+          <p>By December it will be the last thing on the surface, held in the first ice like a pressed page, until the thaw comes and the whole pond turns over again.</p>
+        </div>
+      </article>
+      <div class="paper-tools" role="group" aria-label="Paper formatting">
+        <button class="pill" id="edit" type="button" aria-pressed="false">Edit</button><button class="pill" id="bold" type="button" aria-label="Bold"><b>B</b></button><button class="pill" id="italic" type="button" aria-label="Italic"><i>I</i></button>
+      </div>
+    </div>
+  </section>
+  <section class="section monitors" id="walk-through" data-stop>
+    <div class="tv-copy">
+      <h2>Now it’s your turn.</h2>
+      <label for="terminal">Give your agent a font and an idea.<br>Lettra does the rest.</label>
+      <div class="terminal-line"><span aria-hidden="true">&gt;</span><input type="text" id="terminal" maxlength="64" placeholder="Type on the main monitor" autocomplete="off"></div>
+    </div>
+  </section>
+</main>
+<footer id="footer">
+  <h2>Lettra</h2>
+  <div class="footer-grid">
+    <div><h3>Resources</h3><a href="https://github.com/joyco-studio/lettra">GitHub ↗</a><a href="https://lettra.dev/docs">Docs</a></div>
+    <div><h3>Explore</h3><a href="https://hub.joyco.studio/lab?tag=lettra">More experiments ↗</a><a href="https://lettra.dev/ai">For agents</a></div>
+    <div><h3>Scenes</h3><a href="#main">Back to top ↑</a><a href="#perspective">Leaves ↑</a><a href="#interaction">Pond ↑</a><a href="#rich-text">Sheet ↑</a></div>
+    <div><h3>Socials</h3><a href="https://joyco.studio">joyco.studio ↗</a><a href="https://www.linkedin.com/company/joyco-studio-llc">LinkedIn ↗</a><a href="https://www.instagram.com/joyco.studio">Instagram ↗</a><a href="https://x.com/joyco_studio">X ↗</a></div>
+  </div>
+  <p>A library by <a href="https://joyco.studio"><strong>JOYCO</strong></a></p>
+</footer>
+<div class="install"><code>npx skills add joyco-studio/lettra</code><button id="copy" class="pill" aria-label="Copy install command" type="button">▣</button><output id="copy-status" aria-live="polite"></output></div>
+<dialog id="details"><button class="pill close" type="button" aria-label="Close">×</button><h2></h2><p></p><a href="https://lettra.dev/docs">Read the documentation ↗</a></dialog>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

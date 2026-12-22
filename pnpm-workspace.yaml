@@ -1,2 +1,8 @@
+packages:
+  - src/time-rift
+
 allowBuilds:
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@types/three@0.188.0'

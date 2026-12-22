@@ -1,0 +1,57 @@
+@import '@fontsource-variable/manrope/index.css';
+:root {
+  --ink:#fff0d6;
+  --edge:clamp(20px,4.5vw,84px);
+  background:#142623;
+  color:var(--ink);
+  font:500 15px/1.6 'Manrope Variable',sans-serif;
+  color-scheme:dark;
+}
+*,*:before,*:after {box-sizing:border-box}
+body {margin:0}
+@media(prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
+a {color:inherit;text-decoration:none}
+button,input {font:inherit;color:inherit}
+:focus-visible {outline:2px solid #f8c58b;outline-offset:5px}
+.backdrop,#world {position:fixed;inset:0;pointer-events:none}
+.backdrop {
+  background:radial-gradient(ellipse at 76% 39%,var(--glow,#d68b64),transparent 53%),
+  linear-gradient(165deg,var(--sky,#463d53) 5%,var(--horizon,#a75950) 58%,#172924);
+  transition:background-color .2s;
+}
+[data-chapter="1"] .backdrop {--glow:#526f5c;--sky:#132927;--horizon:#284c46}
+[data-chapter="2"] .backdrop {--glow:#725651;--sky:#192333;--horizon:#3c3e56}
+#world canvas {display:block;width:100%;height:100%}
+#world:after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#18181490 0%,transparent 60%),
+    linear-gradient(0deg,#131d1bae,transparent 29%,transparent 77%,#241e2888);
+}
+.mast {position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px var(--edge)}
+.wordmark {font:600 24px Georgia,serif;white-space:nowrap}
+.wordmark span {font-size:17px;padding-right:7px;color:#f8c58b}
+nav {display:flex;gap:clamp(12px,2vw,32px);font-size:13px}
+nav a {padding-block:4px;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current] {border-color:#f8c58b}
+.chapter {min-height:100svh;position:relative;display:flex;align-items:center;padding:95px var(--edge) 100px;pointer-events:none}
+.copy {width:min(47vw,670px);pointer-events:none;text-shadow:0 3px 22px #15221b70}
+.copy a,.copy button,.copy input {pointer-events:auto}
+.eyebrow {font-weight:800;color:#ffd4a3;letter-spacing:.25em;font-size:11px;margin:0 0 24px}
+h1,h2 {font:400 clamp(58px,8vw,145px)/.86 Georgia,serif;letter-spacing:-.077em;margin:0 0 28px}
+h2 {font-size:clamp(56px,7.3vw,115px)}
+.intro {max-width:33ch;font-size:clamp(14px,1.15vw,18px);margin:0 0 22px}
+.editor {display:block;font-size:12px;letter-spacing:.06em}
+.editor input {display:block;width:min(245px,100%);margin-top:6px;border:1px solid #fff0d65c;border-radius:2px;background:#182f2ee0;padding:8px 12px;letter-spacing:.08em}
+button,.replay {display:inline-flex;gap:14px;background:#fff0d6;color:#202d29;border:0;border-radius:2px;padding:9px 14px;margin-top:12px;cursor:pointer;font-weight:800;font-size:13px}
+button:hover,.replay:hover {background:#f8c58b}
+.advance {position:fixed;z-index:2;bottom:25px;left:var(--edge);display:flex;align-items:center;gap:13px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.advance span+span {width:37px;height:37px;display:grid;place-items:center;border:1px solid #fff0d66b;border-radius:50%;font-size:19px}
+[data-chapter="2"] .advance {display:none}
+.progress {position:fixed;z-index:4;left:0;right:0;bottom:0;height:2px;background:#f8c58b;transform:scaleX(var(--progress,0));transform-origin:left}
+.no-webgl #world canvas,.no-webgl .editor,.no-webgl #pulse,.no-webgl #pool .intro {display:none}
+@media(max-width:700px) {
+  .mast {padding-block:14px}.wordmark {font-size:20px}nav{gap:10px;font-size:12px}
+  .chapter {align-items:end;padding-bottom:105px}.copy {width:min(90%,460px)}
+  .eyebrow{margin-bottom:14px}h1,h2{font-size:clamp(52px,10vw,78px);margin-bottom:16px}
+  #world:after {background:linear-gradient(0deg,#151e1eea,transparent 85%)}
+}

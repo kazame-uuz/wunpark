@@ -1,8 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Plan an outing with friends or a birthday at Sun Palace in Shanghai, from VR racing to bowling and karaoke.">
-<title>Event | WONPARK Shanghai</title>
-<link rel="stylesheet" href="/src/style.css"><script type="module" src="/src/main.ts"></script></head>
-<body class="event"><main><section class="intro"><div><h1>Plan an<br>event<em>.</em></h1><p>Bring your crew to Sun Palace for a birthday, a team outing or a day of friendly competition.</p><a class="cta" href="/visit.html">Plan your visit<i></i></a></div><button class="picture" data-photo="6" aria-label="Enlarge Friends racing on VR motorcycles"><img src="/images/6.webp" alt="Friends racing on VR motorcycles"><b>＋</b></button></section>
-<h2 class="event-title">Who’s coming<em>?</em></h2><section class="cards"><article><button class="picture" data-photo="8" aria-label="Enlarge Friends"><img src="/images/8.webp" alt="Friends"><b>＋</b></button><h3>Friends</h3><p>Compare racing times, then switch from the simulator to a VR motorcycle.</p><a class="more" href="/worlds.html#zone-1">See racing games <i></i></a></article><article><button class="picture" data-photo="7" aria-label="Enlarge Team outings"><img src="/images/7.webp" alt="Team outings"><b>＋</b></button><h3>Team outings</h3><p>Pair up for a climb or cheer from the sidelines as teammates take on the slides.</p><a class="more" href="/worlds.html#zone-2">See aerial activities <i></i></a></article><article><button class="picture" data-photo="2" aria-label="Enlarge Birthdays"><img src="/images/2.webp" alt="Birthdays"><b>＋</b></button><h3>Birthdays</h3><p>Head to Noah’s Ark for bowling and karaoke. Confirm private party room arrangements before visiting.</p><a class="more" href="/lounge.html">Explore entertainment <i></i></a></article></section><div class="ribbon" aria-hidden="true"><div><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span></div></div></main></body></html>
-
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Plan an outing with friends or a birthday at Sun Palace in Shanghai, from VR racing to bowling and karaoke.">
+  <title>Event | WUNPARK Shanghai</title>
+  <link rel="icon" type="image/svg+xml" href="/wunpark.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/event-booking.ts"></script>
+</head>
+<body class="event">
+  <main>
+    <section class="event-hero" data-motion-scene>
+      <div class="party-bunting" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="party-confetti" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="party-balloons party-balloons-left" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      <h1>Plan an event<em>.</em></h1>
+      <p>Bring your crew to Sun Palace for a birthday, a team outing or a day of friendly competition.</p>
+      <a class="cta" href="#booking">Plan your booking<i aria-hidden="true"></i></a>
+      <div class="party-balloons party-balloons-right" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      <button class="motion-toggle" type="button" data-motion-toggle hidden aria-label="Pause party animation">Ⅱ</button>
+    </section>
+    <h2 class="event-title">Who’s coming<em>?</em></h2>
+    <section class="cards">
+      <article>
+        <button class="picture" data-photo="6" aria-label="Enlarge VR motorcycles"><img src="/images/6.webp" alt="VR motorcycles"><b>＋</b></button>
+        <h3>Friends</h3>
+        <p>Compare racing times, then switch from the simulator to a VR motorcycle.</p>
+        <a class="more" href="/worlds.html#zone-1">See racing games <i></i></a>
+      </article>
+      <article>
+        <button class="picture" data-photo="20" aria-label="Enlarge Adventure floor and elevated courses"><img src="/images/adventure-floor.webp" alt="Adventure floor and elevated courses"><b>＋</b></button>
+        <h3>Team outings</h3>
+        <p>Pair up for a climb or cheer from the sidelines as teammates take on the slides.</p>
+        <a class="more" href="/worlds.html#zone-2">See aerial activities <i></i></a>
+      </article>
+      <article>
+        <button class="picture" data-photo="16" aria-label="Enlarge Private karaoke and party room"><img src="/images/private-party-room.webp" alt="Private karaoke and party room"><b>＋</b></button>
+        <h3>Birthdays</h3>
+        <p>Head to Noah’s Ark for bowling and karaoke. Confirm private party room arrangements before visiting.</p>
+        <a class="more" href="/lounge.html">Explore entertainment <i></i></a>
+      </article>
+    </section>
+    <div class="ribbon" aria-hidden="true"><div><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span><span>Race　///　 Climb　///　 Fly　///　 Play　///　</span></div></div>
+    <section class="booking-section" id="booking" aria-labelledby="booking-heading">
+      <div class="booking-intro">
+        <h2 id="booking-heading">Make it<br>an event<em>.</em></h2>
+        <p>Prepare an enquiry to share with the WUNPARK team at Sun Palace. The team can confirm availability, pricing and room arrangements.</p>
+        <a class="more" href="/contact.html">Find the park<i aria-hidden="true"></i></a>
+      </div>
+      <div class="booking-panel">
+        <form id="event-booking" aria-label="Event enquiry" aria-describedby="booking-help" novalidate>
+          <p id="booking-help">Fields marked * are required. Your details stay on this page until you share them.</p>
+          <label>Full name *<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+          <label>Email *<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label>Event type *
+            <select name="type" required>
+              <option value="">Choose an event type</option>
+              <option>Birthday</option>
+              <option>Team outing</option>
+              <option>Friends gathering</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Preferred date *<input name="date" type="text" placeholder="YYYY-MM-DD" maxlength="10" aria-describedby="booking-date-format" required><span id="booking-date-format">Use YYYY-MM-DD.</span></label>
+          <label>Estimated guests *<input name="guests" inputmode="numeric" pattern="[0-9]*[1-9][0-9]*" required></label>
+          <label class="booking-wide">Anything else?<textarea name="notes" rows="4" maxlength="1500" placeholder="Preferred time, activities or private room needs"></textarea></label>
+          <p id="booking-error" role="alert"></p>
+          <button type="submit" class="cta" disabled>Prepare enquiry<i aria-hidden="true"></i></button>
+        </form>
+        <noscript><p>Enable JavaScript to prepare an enquiry.</p></noscript>
+        <div id="booking-summary" hidden>
+          <label for="booking-message">Your enquiry</label>
+          <textarea id="booking-message" rows="8" readonly></textarea>
+          <button type="button" class="more" id="booking-copy">Copy enquiry<i aria-hidden="true"></i></button>
+          <p id="booking-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
